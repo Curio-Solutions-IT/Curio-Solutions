@@ -15,18 +15,18 @@ function ContactPage() {
         eyebrow="Contact"
         title={
           <>
-            Let’s build something <span className="text-brand">great together</span>
+            {t('Let’s build something', 'Construyamos algo')} <span className="text-brand">{t('great together', 'genial juntos')}</span>
           </>
         }
-        intro="Tell us a little about your business and what you’d like to improve. We’ll follow up to schedule a free consultation."
+        intro=t("Tell us a little about your business and what you’d like to improve. We’ll follow up to schedule a free consultation."),("Díganos un poco acerca de su negocio y de lo que le gustaría mejorar. Nos contactaremos en breve para programar una consulta gratuita.")
       />
 
       <section className="mx-auto grid max-w-6xl gap-10 px-5 py-20 lg:grid-cols-[1fr_1.6fr]">
         <div className="space-y-5">
           {[
-            { icon: MessageSquare, title: 'Free consultation', text: 'A no-pressure call to talk through your goals and options.' },
-            { icon: Clock, title: 'Quick replies', text: 'We respond to every inquiry within one business day.' },
-            { icon: Mail, title: 'Clear proposals', text: 'You’ll get a written plan with scope, timeline, and pricing.' },
+            { icon: MessageSquare, title: t('Free consultation', 'Consulta gratuita'), text: t('A no-pressure call to talk through your goals and options.', 'Una llamada sin presión alguna para hablar de sus objetivos y opciones.' },
+            { icon: Clock, title: t('Quick replies', 'Respuesta rápida'), text: t('We respond to every inquiry within one business day.', 'Respondemos a todas sus consultas en solo un día laboral.' },
+            { icon: Mail, title: t('Clear proposals', 'Propuestas claras'), text: t('You’ll get a written plan with scope, timeline, and pricing.', 'Obtendrá un plan claro con objetivos, un cronograma y un presupuesto.' },
           ].map(({ icon: Icon, title, text }) => (
             <div key={title} className="flex gap-4 rounded-3xl border border-slate-200 p-6">
               <span className="bg-brand flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white">
