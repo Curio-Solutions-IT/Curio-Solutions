@@ -8,7 +8,7 @@ type State = 'idle' | 'pending' | 'success' | 'error'
 const FORM_ENDPOINT = 'https://formspree.io/f/xqpevrww'
 
 const fieldClass =
-  'mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-ink outline-none transition focus:border-blue-brand focus:ring-4 focus:ring-blue-500/15'
+  'mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-4 text-ink outline-none transition focus:border-blue-brand focus:ring-4 focus:ring-blue-500/15'
 
 export function ContactForm() {
   const [state, setState] = useState<State>('idle')
