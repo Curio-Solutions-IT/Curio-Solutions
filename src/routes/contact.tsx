@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { Clock, Mail, MessageSquare } from 'lucide-react'
 import { PageHeader } from '@/components/PageHeader'
 import { ContactForm } from '@/components/ContactForm'
+import { useLang } from '@/i18n'
 
 export const Route = createFileRoute('/contact')({
   head: () => ({ meta: [{ title: 'Contact — Curio Solutions' }] }),
@@ -9,6 +10,8 @@ export const Route = createFileRoute('/contact')({
 })
 
 function ContactPage() {
+  const { t, pick } = useLang()
+  
   return (
     <>
       <PageHeader
