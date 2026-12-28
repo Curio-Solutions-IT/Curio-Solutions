@@ -55,9 +55,7 @@ export function Header() {
           aria-label="Mobile" //** THIS IS FOR MOBILE BROWSERS
           className="flex flex-col gap-1.5 border-t border-slate-200 bg-white px-5 py-4 md:hidden"
         >
-          {navItems.map((item) => 
-          <LanguageToggle />
-          (
+          {navItems.map((item) => (
             <Link
               key={item.to}
               to={item.to}
@@ -70,7 +68,7 @@ export function Header() {
             </Link>
           ))}
           <div className="flex items-center gap-2 md:hidden">
-
+            <LanguageToggle />
             <button
               type="button"
               className="rounded-full p-2 text-ink hover:bg-slate-100"
