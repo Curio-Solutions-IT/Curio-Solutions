@@ -18,7 +18,7 @@ function ContactPage() {
             {t('Let’s build something', 'Construyamos algo')} <span className="text-brand">{t('great together', 'genial juntos')}</span>
           </>
         }
-        intro=t("Tell us a little about your business and what you’d like to improve. We’ll follow up to schedule a free consultation."),("Díganos un poco acerca de su negocio y de lo que le gustaría mejorar. Nos contactaremos en breve para programar una consulta gratuita.")
+        intro={t("Tell us a little about your business and what you’d like to improve. We’ll follow up to schedule a free consultation."),("Díganos un poco acerca de su negocio y de lo que le gustaría mejorar. Nos contactaremos en breve para programar una consulta gratuita.")}
       />
 
       <section className="mx-auto grid max-w-6xl gap-10 px-5 py-20 lg:grid-cols-[1fr_1.6fr]">
