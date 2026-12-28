@@ -8,73 +8,76 @@
  * `image: '/img/your-file.jpg'`. Without an image, a branded gradient
  * card is shown instead.
  */
-import { useLang } from '@/i18n'
-
 export type ProjectCategory = 'Automation' | 'Website' | 'Application'
+
+export interface BilingualText {
+  en: string
+  es: string
+}
 
 export interface Project {
   id: string
-  title: string
-  client: string
+  title: BilingualText
+  client: BilingualText
   category: ProjectCategory
   year: number
-  summary: string
-  results: Array<string>
+  summary: BilingualText
+  results: Array<BilingualText>
   tags: Array<string>
   image?: string
   link?: string
   featured?: boolean
 }
 
-// Example entries — replace these with your own completed work.
-const { t, pick } = useLang()
 const projects: Array<Project> = [
   {
     id: 'invoice-autopilot',
-    title: t('Invoice Autopilot', 'Recibos Automatizados'),
-    client: t('Regional Logistics Co.', 'Compañía Logistica Local'),
-    category: t('Automation','Automatización'),
-    year: 2026,
-    summary:
-      t('Connected the order system, accounting software, and email so invoices are generated, sent, and reconciled automatically.',
-        'Sistema de órdenes conectado, software de contaduría y generación de recibos por email automático.'),
-    results: [t('15+ hours saved per week', 'Más de 15 horas ahorradas por semana'), t('Invoice errors cut to near zero', 'Errores de contaduría cortados por completo') ],
-    tags: ['Workflow', 'Integrations', 'Accounting'],
-    featured: true,
-  },
-  {
-    id: 'invoice-autopilot',
-    title: 'Invoice Autopilot',
-    client: 'Example: Regional Logistics Co.',
+    title: { en: 'Invoice Autopilot', es: 'Recibos Automatizados' },
+    client: { en: 'Regional Logistics Co.', es: 'Compañía Logística Local' },
     category: 'Automation',
     year: 2026,
-    summary:
-      'Connected the order system, accounting software, and email so invoices are generated, sent, and reconciled automatically.',
-    results: ['15+ hours saved per week', 'Invoice errors cut to near zero'],
+    summary: {
+      en: 'Connected the order system, accounting software, and email so invoices are generated, sent, and reconciled automatically.',
+      es: 'Sistema de órdenes conectado, software de contaduría y generación de recibos por email automático.',
+    },
+    results: [
+      { en: '15+ hours saved per week', es: 'Más de 15 horas ahorradas por semana' },
+      { en: 'Invoice errors cut to near zero', es: 'Errores de contaduría cortados por completo' },
+    ],
     tags: ['Workflow', 'Integrations', 'Accounting'],
     featured: true,
   },
   {
     id: 'harbor-studio-site',
-    title: 'Harbor Studio Website',
-    client: 'Example: Harbor Design Studio',
+    title: { en: 'Harbor Studio Website', es: 'Sitio Web Harbor Studio' },
+    client: { en: 'Example: Harbor Design Studio', es: 'Ejemplo: Harbor Design Studio' },
     category: 'Website',
     year: 2026,
-    summary:
-      'A portfolio-forward website redesign with a self-managed blog, booking form, and lightning-fast load times.',
-    results: ['2× more inquiry form submissions', '98 Lighthouse performance'],
+    summary: {
+      en: 'A portfolio-forward website redesign with a self-managed blog, booking form, and lightning-fast load times.',
+      es: 'Rediseño web enfocado en portafolio con blog autogestionado, formulario de reservas y tiempos de carga ultrarrápidos.',
+    },
+    results: [
+      { en: '2× more inquiry form submissions', es: 'El doble de consultas recibidas' },
+      { en: '98 Lighthouse performance', es: '98 de rendimiento en Lighthouse' },
+    ],
     tags: ['Design', 'CMS', 'SEO'],
     featured: true,
   },
   {
     id: 'field-crew-app',
-    title: 'Field Crew Companion',
-    client: 'Example: Summit Home Services',
+    title: { en: 'Field Crew Companion', es: 'App para Equipos en Campo' },
+    client: { en: 'Example: Summit Home Services', es: 'Ejemplo: Summit Home Services' },
     category: 'Application',
     year: 2025,
-    summary:
-      'A mobile-friendly app for technicians to view jobs, capture photos, collect signatures, and sync everything back to the office.',
-    results: ['Paperwork eliminated in the field', 'Same-day job closeout'],
+    summary: {
+      en: 'A mobile-friendly app for technicians to view jobs, capture photos, collect signatures, and sync everything back to the office.',
+      es: 'Una aplicación móvil para que los técnicos vean trabajos, tomen fotos, recolecten firmas y sincronicen todo con la oficina.',
+    },
+    results: [
+      { en: 'Paperwork eliminated in the field', es: 'Papeleo eliminado en el campo' },
+      { en: 'Same-day job closeout', es: 'Cierre de trabajos en el mismo día' },
+    ],
     tags: ['Mobile', 'Dashboards', 'Offline-ready'],
     featured: true,
   },
