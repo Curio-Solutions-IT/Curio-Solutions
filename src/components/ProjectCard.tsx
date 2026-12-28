@@ -1,5 +1,6 @@
 import { ArrowUpRight, CheckCircle2, AppWindow, MonitorSmartphone, Workflow } from 'lucide-react'
-import type { Project } from '@/data/projects'
+import type { Project, ProjectCategory } from '@/data/projects'
+import { useLang } from '@/i18n'
 
 const categoryIcon = {
   Automation: Workflow,
@@ -7,8 +8,15 @@ const categoryIcon = {
   Application: AppWindow,
 }
 
+const categoryLabels: Record<ProjectCategory, { en: string; es: string }> = {
+  Automation: { en: 'Automation', es: 'Automatización' },
+  Website: { en: 'Website', es: 'Sitio web' },
+  Application: { en: 'Application', es: 'Aplicación' },
+}
+
 export function ProjectCard({ project }: { project: Project }) {
   const Icon = categoryIcon[project.category]
+  const { t, pick } = useLang()
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/10">
@@ -16,7 +24,7 @@ export function ProjectCard({ project }: { project: Project }) {
         {project.image ? (
           <img
             src={`${import.meta.env.BASE_URL}${project.image.replace(/^\//, '')}`}
-            alt={project.title}
+            alt={pick(project.title)}
             loading="lazy"
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
           />
@@ -27,30 +35,30 @@ export function ProjectCard({ project }: { project: Project }) {
           </div>
         )}
         <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-ink backdrop-blur">
-          {project.category}
+          {pick(categoryLabels[project.category])}
         </span>
       </div>
 
       <div className="flex flex-1 flex-col p-6">
         <p className="text-xs font-semibold uppercase tracking-wider text-ink-soft">
-          {project.client} · {project.year}
+          {pick(project.client)} · {project.year}
         </p>
-        <h3 className="mt-2 text-xl font-bold">{project.title}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-ink-soft">{project.summary}</p>
+        <h3 className="mt-2 text-xl font-bold">{pick(project.title)}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft">{pick(project.summary)}</p>
 
         <ul className="mt-4 space-y-1.5">
           {project.results.map((r) => (
-            <li key={r} className="flex items-start gap-2 text-sm font-medium">
+            <li key={r.en} className="flex items-start gap-2 text-sm font-medium">
               <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-blue-brand" />
-              {r}
+              {pick(r)}
             </li>
           ))}
         </ul>
 
         <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
-          {project.tags.map((t) => (
-            <span key={t} className="rounded-full bg-mist px-2.5 py-1 text-xs font-semibold text-ink-soft">
-              {t}
+          {project.tags.map((tag) => (
+            <span key={tag} className="rounded-full bg-mist px-2.5 py-1 text-xs font-semibold text-ink-soft">
+              {tag}
             </span>
           ))}
           {project.link && (
@@ -60,7 +68,7 @@ export function ProjectCard({ project }: { project: Project }) {
               rel="noreferrer"
               className="ml-auto inline-flex items-center gap-1 text-sm font-bold text-blue-brand hover:underline"
             >
-              View <ArrowUpRight size={14} />
+              {t('View', 'Ver')} <ArrowUpRight size={14} />
             </a>
           )}
         </div>
