@@ -56,8 +56,8 @@ function Home() {
               {t("Apps made for you.", "Aplicaciones hechas para su compañía.")}
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
-              {t("Curio Solutions helps businesses automate repetitive work, launch custom-designed websites, and build personalized applications — so your team can focus on what matters.", 
-                 "Curio Solutions ayuda negocios a automatizar tareas repetitivas, diseña sitios web personalizados y desarrolla aplicaciones personalizadas.")}
+              {t("Curio Solutions helps businesses automate repetitive work, launch custom-designed websites with SEO, and build personalized applications... so your team can focus on what matters.", 
+                 "Curio Solutions ayuda negocios a automatizar tareas repetitivas, diseña sitios web personalizados con SEO y desarrolla aplicaciones personalizadas... para que su equipo se enfoque en lo que realmente importa.")}
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link to="/contact" className="btn-primary">
