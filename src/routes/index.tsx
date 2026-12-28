@@ -49,11 +49,11 @@ function Home() {
               <Sparkles size={15} className="text-cyan-brand" /> {t('Technology that fits your business', 'Tecnología que se adapta a su negocio')}
             </p>
             <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] md:text-6xl">
-              {t("Smarter workflows.", "Flujo de trabajo más inteligente.")}
+              {t("Smarter workflows.", "Workflows más inteligente.")}
               <br />
               <span className="text-brand">{t("Better websites.", "Mejores sitios web.")}</span>
               <br />
-              {t("Apps made for you.", "Aplicaciones hechas para su compañía.")}
+              {t("Apps made for you.", "Apps hechas para su compañía.")}
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
               {t("Curio Solutions helps businesses automate repetitive work, launch custom-designed websites with SEO, and build personalized applications... so your team can focus on what matters.", 
