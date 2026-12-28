@@ -6,7 +6,7 @@ import { CallToAction } from '@/components/CallToAction'
 import { useLang } from '@/i18n'
 
 export const Route = createFileRoute('/about')({
-  head: () => ({ meta: [{ title: 'About — Curio Solutions' }] }),
+  head: () => ({ meta: [{ title: t('About — Curio Solutions', 'Nosotros - Curio Solutions' }] }),
   component: AboutPage,
 })
 
