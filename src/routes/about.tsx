@@ -22,10 +22,10 @@ function AboutPage() {
   return (
     <>
       <PageHeader
-        eyebrow="About us"
+        eyebrow={t("About us", "Sobre nosotros")}
         title={
           <>
-            Technology with a <span className="text-brand">curious mind</span>
+            {t('Technology with a', 'Tecnología diseñada por')} <span className="text-brand">{t('curious mind', 'mentes curiosas')}</span>
           </>
         }
         intro={t("Curio Solutions was founded on a simple idea: every business deserves technology that fits the way it actually works", "Curio Solutions fue fundado con un proposito simple: que cada negocio obtenga crezca mediante las herramientas que necesite.")}
