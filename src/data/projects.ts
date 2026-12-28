@@ -8,6 +8,7 @@
  * `image: '/img/your-file.jpg'`. Without an image, a branded gradient
  * card is shown instead.
  */
+import { useLang } from '@/i18n'
 
 export type ProjectCategory = 'Automation' | 'Website' | 'Application'
 
@@ -26,7 +27,21 @@ export interface Project {
 }
 
 // Example entries — replace these with your own completed work.
+const { t, pick } = useLang()
 const projects: Array<Project> = [
+  {
+    id: 'invoice-autopilot',
+    title: t('Invoice Autopilot', 'Recibos Automatizados'),
+    client: t('Regional Logistics Co.', 'Compañía Logistica Local'),
+    category: t('Automation','Automatización'),
+    year: 2026,
+    summary:
+      t('Connected the order system, accounting software, and email so invoices are generated, sent, and reconciled automatically.',
+        'Sistema de órdenes conectado, software de contaduría y generación de recibos por email automático.'),
+    results: [t('15+ hours saved per week', 'Más de 15 horas ahorradas por semana'), t('Invoice errors cut to near zero', 'Errores de contaduría cortados por completo') ],
+    tags: ['Workflow', 'Integrations', 'Accounting'],
+    featured: true,
+  },
   {
     id: 'invoice-autopilot',
     title: 'Invoice Autopilot',
