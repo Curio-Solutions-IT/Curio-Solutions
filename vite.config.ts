@@ -19,7 +19,7 @@ plugins: [
   }),
   tailwindcss(),
   viteReact(),
-],
+]
 
 // GitHub Pages "project sites" are served from /<repo-name>/, so the build needs
 // a base path. The GitHub Actions workflow sets BASE_PATH automatically.
