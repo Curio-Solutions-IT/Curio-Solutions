@@ -25,7 +25,7 @@ export function CallToAction() {
           to="/contact"
           className="relative mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 font-bold text-blue-brand shadow-lg transition hover:-translate-y-0.5"
         >
-          {t('Start a conversation', 'Iniciar una conversación')} <ArrowRight size={18} />
+          {t('Start a consultation', 'Iniciar una consulta')} <ArrowRight size={18} />
         </Link>
       </div>
     </section>
