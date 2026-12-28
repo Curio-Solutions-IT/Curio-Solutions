@@ -10,16 +10,17 @@ export const Route = createFileRoute('/about')({
   component: AboutPage,
 })
 
-function AboutPage() {
-  const { t, pick } = useLang()
-
-  const values = [
+const values = [
   { icon: Lightbulb, title: t('Curiosity first', 'Curiosidad primero'), text: t('We ask a lot of questions. Understanding your business is how we find the right solution.', '¡Hacemos muchas preguntas! Nos ayuda a entender su negocio y a encontrar la solución precisa.')},
   { icon: Target, title: t('Measurable output', 'Resultados medibles'), text: t('We assess success in hours saved, customers won, and problems solved.', 'Evaluamos efectividad en horas ahorradas, clientes ganados, y problemas resueltos.')},
   { icon: HeartHandshake, title: t('We build partnership', 'Construimos una alianza'), text: t('Clear communication, honest timelines, and a team that picks up the phone.', 'Comunicación clara, cronogramas honestos, y un equipo a una llamada de distancia.')},
   { icon: Compass, title: t('Built to last', 'Hecho para que dure'), text: t('Simple, maintainable technology that grows with you instead of holding you back.', 'Tecnología simple y fácil de mantener, para que tu stack crezca con su negocio y no sea algo mas de lo que preocuparse.')},
-  ]
-  
+]
+
+function AboutPage() {
+  const { t, pick } = useLang()
+
+
   return (
     <>
       <PageHeader
