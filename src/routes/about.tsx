@@ -6,20 +6,18 @@ import { CallToAction } from '@/components/CallToAction'
 import { useLang } from '@/i18n'
 
 export const Route = createFileRoute('/about')({
-  head: () => ({ meta: [{ title: t('About — Curio Solutions', 'Nosotros - Curio Solutions' }] }),
+  head: () => ({ meta: [{ title: t('About — Curio Solutions', 'Nosotros - Curio Solutions') }] }),
   component: AboutPage,
 })
 
-const values = [
-  { icon: Lightbulb, title: t('Curiosity first', 'Curiosidad primero'), text: t('We ask a lot of questions. Understanding your business is how we find the right solution.', '¡Hacemos muchas preguntas! Nos ayuda a entender su negocio y a encontrar la solución precisa.')},
-  { icon: Target, title: t('Measurable output', 'Resultados medibles'), text: t('We assess success in hours saved, customers won, and problems solved.', 'Evaluamos efectividad en horas ahorradas, clientes ganados, y problemas resueltos.')},
-  { icon: HeartHandshake, title: t('We build partnership', 'Construimos una alianza'), text: t('Clear communication, honest timelines, and a team that picks up the phone.', 'Comunicación clara, cronogramas honestos, y un equipo a una llamada de distancia.')},
-  { icon: Compass, title: t('Built to last', 'Hecho para que dure'), text: t('Simple, maintainable technology that grows with you instead of holding you back.', 'Tecnología simple y fácil de mantener, para que tu stack crezca con su negocio y no sea algo mas de lo que preocuparse.')},
-]
-
 function AboutPage() {
   const { t, pick } = useLang()
-
+  const values = [
+    { icon: Lightbulb, title: t('Curiosity first', 'Curiosidad primero'), text: t('We ask a lot of questions. Understanding your business is how we find the right solution.', '¡Hacemos muchas preguntas! Nos ayuda a entender su negocio y a encontrar la solución precisa.')},
+    { icon: Target, title: t('Measurable output', 'Resultados medibles'), text: t('We assess success in hours saved, customers won, and problems solved.', 'Evaluamos efectividad en horas ahorradas, clientes ganados, y problemas resueltos.')},
+    { icon: HeartHandshake, title: t('We build partnership', 'Construimos una alianza'), text: t('Clear communication, honest timelines, and a team that picks up the phone.', 'Comunicación clara, cronogramas honestos, y un equipo a una llamada de distancia.')},
+    { icon: Compass, title: t('Built to last', 'Hecho para que dure'), text: t('Simple, maintainable technology that grows with you instead of holding you back.', 'Tecnología simple y fácil de mantener, para que tu stack crezca con su negocio y no sea algo mas de lo que preocuparse.')},
+  ]
 
   return (
     <>
@@ -35,7 +33,7 @@ function AboutPage() {
 
       <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-20 md:grid-cols-2">
         <div>
-          <h2 className="text-3xl font-extrabold">t{t('Our story', 'Nuestra historia')}</h2>
+          <h2 className="text-3xl font-extrabold">{t('Our story', 'Nuestra historia')}</h2>
           <div className="mt-5 space-y-4 leading-relaxed text-ink-soft">
             <p>
               {t('Too many teams spend their days copying data between spreadsheets, wrestling with websites that don’t represent them, or bending their process around software that was never built for them.', 'Muchos equipos se pasan el día copiando datos entre hojas de cálculo, lidiando con sitios web hechos en masa, o navegando procesos con programas que no se adaptan.')}
