@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# Build & framework caches
+dist/
+.tanstack/
+.vite/
+
+# Environment & logs
+.env
+*.log
