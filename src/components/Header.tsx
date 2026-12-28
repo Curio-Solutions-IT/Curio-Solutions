@@ -15,7 +15,7 @@ export const navItems = [
 
 export function Header() {
   const [open, setOpen] = useState(false)
-  const { t, pick } = useLang()
+  const { pick } = useLang()
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/85 backdrop-blur-md">
@@ -24,7 +24,8 @@ export function Header() {
           <Logo />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1.5 md:flex">    {/* THIS IS THE MAIN BROWSER SETTINGS */}
+        {/* DESKTOP NAVIGATION */}
+        <nav aria-label="Main" className="hidden items-center gap-1.5 md:flex">
           {navItems.map((item) => (
             <Link
               key={item.to}
@@ -39,20 +40,26 @@ export function Header() {
           <LanguageToggle />
         </nav>
 
-        <button
-          type="button"
-          className="rounded-full p-2 text-ink hover:bg-slate-100 md:hidden"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* MOBILE HEADER CONTROLS */}
+        <div className="flex items-center gap-2 md:hidden">
+          <LanguageToggle />
+
+          <button
+            type="button"
+            className="rounded-full p-2 text-ink hover:bg-slate-100"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
+      {/* MOBILE MENU */}
       {open && (
         <nav
-          aria-label="Mobile" //** THIS IS FOR MOBILE BROWSERS
+          aria-label="Mobile"
           className="flex flex-col gap-1.5 border-t border-slate-200 bg-white px-5 py-4 md:hidden"
         >
           {navItems.map((item) => (
@@ -67,18 +74,6 @@ export function Header() {
               {pick(item.label)}
             </Link>
           ))}
-          <div className="flex items-center gap-2 md:hidden">
-            <LanguageToggle />
-            <button
-              type="button"
-              className="rounded-full p-2 text-ink hover:bg-slate-100"
-              aria-label={open ? t('Close menu', 'Cerrar menú') : t('Open menu', 'Abrir menú')}
-              aria-expanded={open}
-              onClick={() => setOpen((v) => !v)}
-            >
-              {open ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
         </nav>
       )}
     </header>
