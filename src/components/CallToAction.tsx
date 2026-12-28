@@ -17,8 +17,8 @@ export function CallToAction() {
         </h2>
         <p className="relative mx-auto mt-4 max-w-2xl text-white/85">
           {t(
-            'Tell us what’s slowing you down. We’ll come back with a clear plan, a timeline, and an estimate — no jargon, no obligation.',
-            'Cuéntenos qué lo está frenando. Volveremos con un plan claro, un cronograma y un presupuesto, sin tecnicismos y sin compromiso.'
+            'Tell us what’s slowing you down! We’ll come back with a clear plan, a timeline, and an estimate. No jargon and no obligation.',
+            'Cuéntenos qué lo que necesita! Volveremos con un plan claro, un cronograma y un presupuesto. Sin tecnicismos y sin compromiso.'
           )}
         </p>
         <Link
