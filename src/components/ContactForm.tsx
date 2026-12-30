@@ -41,7 +41,7 @@ export function ContactForm() {
           <CheckCircle2 size={28} />
         </span>
         <h3 className="mt-5 text-2xl font-bold">
-          {t('Thank you, we have received your message and will contact you promptly!', '¡Muchas gracias! Hemos recibido su mensaje y nos pondremos en contacto a la brevedad.')}
+          {t('Thank you, we received your message and will contact you promptly!', '¡Muchas gracias! Hemos recibido su mensaje y nos pondremos en contacto a la brevedad.')}
         </h3>
         <p className="mt-2 text-ink-soft">{t('We’ll get back to you within one business day.', 'Le responderemos dentro de un día hábil.')}</p>
         <button type="button" className="btn-ghost mt-6" onClick={() => setState('idle')}>
