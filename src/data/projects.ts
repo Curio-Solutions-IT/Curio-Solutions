@@ -62,7 +62,7 @@ const projects: Array<Project> = [
       { en: 'Invoice errors cut to near zero', es: 'Errores de contabilidad reducidos a cero' },
     ],
     tags: ['Workflow', 'Integrations', 'Accounting'],
-    image: '/img/curio-solutions-qr.png',
+    image: '/img/PsyScheduler demo.png',
     featured: true,
   },
   {
