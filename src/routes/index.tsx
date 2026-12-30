@@ -25,7 +25,7 @@ function Home() {
     {
       title: t('Design', 'Diseñar'),
       text: t('We sketch the workflow, site, or app with you. We listen to your needs before a line of code is written.', 
-              'Diseñamos junto a usted el flujo de trabajo, el sitio o la aplicación. Escuchamos sus necesidades antes de escribir una sola línea de código.'),
+              'Diseñamos juntos su flujo de trabajo, sitio web o aplicación. Escuchamos sus necesidades antes de escribir una sola línea de código.'),
     },
     {
       title: t('Build', 'Desarrollar'),
@@ -49,22 +49,22 @@ function Home() {
               <Sparkles size={15} className="text-cyan-brand" /> {t('Technology that fits your business', 'Tecnología que se adapta a su negocio')}
             </p>
             <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] md:text-6xl">
-              {t("Smarter workflows.", "Workflows más inteligente.")}
+              {t("Smarter workflows.", "Workflows más inteligentes.")}
               <br />
               <span className="text-brand">{t("Better websites.", "Mejores sitios web.")}</span>
               <br />
               {t("Apps made for you.", "Apps hechas para su compañía.")}
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
-              {t("Curio Solutions helps businesses automate repetitive work, launch custom-designed websites with SEO, and build personalized applications... so your team can focus on what matters.", 
-                 "Curio Solutions ayuda a negocios a automatizar tareas repetitivas, diseña sitios web personalizados con SEO y desarrolla aplicaciones personalizadas... para que su equipo se enfoque en lo que realmente importa.")}
+              {t("We help your businesses automate repetitive work, launch optimized websites with SEO, and build personalized applications... so your team can focus on what matters.", 
+                 "Ayudamos a su negocio a automatizar tareas repetitivas, diseñamos sitios web optimizados con SEO y desarrollamos aplicaciones personalizadas... para que su equipo se enfoque en lo que realmente importa.")}
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link to="/contact" className="btn-primary">
                 {t("Get a free consultation!", "Consulte gratis con cualquier duda!")}<ArrowRight size={18} />
               </Link>
               <Link to="/projects" className="btn-ghost">
-                {t("See our work", "Vea nuesto trabajo")}
+                {t("See our work", "Vea nuestro trabajo")}
               </Link>
             </div>
           </div>
@@ -163,8 +163,8 @@ function Home() {
             <h2 className="mt-3 text-4xl font-extrabold">{t('Curious about your business, practical about technology', 'Curiosos por su negocio, prácticos con la tecnología')}</h2>
             <div className="mt-10 space-y-6">
               {[
-                { icon: Puzzle, title: t('Built around you', 'Diseñado a su medida'), text: t('No forcing your team into rigid software. We shape the tools to your process.', 
-                                                                                                                'No forzamos a su equipo a usar software rígido, cambiamos las herramientas dependiendo de su proceso.') },
+                { icon: Puzzle, title: t('Built around you', 'Diseñado a su medida'), text: t('No forcing your team into rigid software. We shape the tools to your needs.', 
+                                                                                                                'No forzamos a su equipo a usar software rígido; cambiamos las herramientas dependiendo de sus necesidades.') },
                 { icon: Clock, title: t('Fast, visible progress', 'Progreso rápido y visible'), text: t('Short build cycles and regular demos keep you in the loop from day one.', 
                                                                                                                'Ciclos de desarrollo cortos y demostraciones periódicas lo mantienen al tanto desde el primer día.') },
                 { icon: ShieldCheck, title: t('Reliable for the long run', 'Confiable y duradero'), text: t('Secure, well-documented solutions with support after launch.', 
