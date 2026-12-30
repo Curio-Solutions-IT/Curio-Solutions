@@ -38,28 +38,28 @@ const projects: Array<Project> = [
     year: 2026,
     summary: {
       en: 'Connected the order system, accounting software, and email so invoices are generated, sent, and reconciled automatically.',
-      es: 'Sistema de órdenes conectado, software de contaduría y generación de recibos por email automático.',
+      es: 'Sistema de órdenes conectado, software de contabilidad y generación de recibos por email automática.',
     },
     results: [
       { en: '15+ hours saved per week', es: 'Más de 15 horas ahorradas por semana' },
-      { en: 'Invoice errors cut to near zero', es: 'Errores de contaduría cortados por completo' },
+      { en: 'Invoice errors cut to near zero', es: 'Errores de contabilidad reducidos a cero' },
     ],
     tags: ['Workflow', 'Integrations', 'Accounting'],
     featured: true,
   },
     {
     id: 'Psychology App',
-    title: { en: 'Psychologist Practice Managment Tool', es: 'Herramienta de gestión para psicólogos privados' },
+    title: { en: 'Psychologist Practice Management Tool', es: 'Herramienta de gestión para psicólogos privados' },
     client: { en: 'Private Professional', es: 'Profesional Privado' },
     category: 'Application',
     year: 2026,
     summary: {
       en: 'Connected the order system, accounting software, and email so invoices are generated, sent, and reconciled automatically.',
-      es: 'Sistema de órdenes conectado, software de contaduría y generación de recibos por email automático.',
+      es: 'Sistema de órdenes conectado, software de contabilidad y generación de recibos por email automática.',
     },
     results: [
       { en: '15+ hours saved per week', es: 'Más de 15 horas ahorradas por semana' },
-      { en: 'Invoice errors cut to near zero', es: 'Errores de contaduría cortados por completo' },
+      { en: 'Invoice errors cut to near zero', es: 'Errores de contabilidad reducidos a cero' },
     ],
     tags: ['Workflow', 'Integrations', 'Accounting'],
     featured: true,
