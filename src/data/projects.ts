@@ -79,6 +79,7 @@ const projects: Array<Project> = [
       { en: '98 Lighthouse performance', es: '98 de rendimiento en Lighthouse' },
     ],
     tags: ['Design', 'CMS', 'SEO'],
+    image: '/img/1c6a065c014b1e20f803956b5b889492.jpg',
     featured: true,
   },
   {
