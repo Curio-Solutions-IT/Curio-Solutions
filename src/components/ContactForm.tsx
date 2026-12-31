@@ -24,11 +24,10 @@ export function ContactForm() {
   const [searchParams] = useSearchParams() // 2) this makes it so id searches parameters
   const [service, setService] = useState(
     serviceById[searchParams.get('service') ?? ''] ?? 'Workflow automation'
-  ) // 1) Attribute selection
+  )
 
     document.addEventListener('click', pickService)
-    return () => document.removeEventListener('click', pickService)
-  }, []) // 1) Attribute selection
+    return () => document.removeEventListener('click', pickService)} // 1) Attribute selection
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
