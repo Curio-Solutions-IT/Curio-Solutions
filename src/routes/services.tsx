@@ -36,7 +36,7 @@ function ServicesPage() {
               <h2 className="mt-6 text-3xl font-extrabold">{pick(s.title)}</h2>
               <p className="text-brand mt-2 text-lg font-bold">{pick(s.tagline)}</p>
               <p className="mt-4 leading-relaxed text-ink-soft">{pick(s.description)}</p>
-              <Link to={`/contact?service=${s.id}`} className="btn-primary mt-8">
+              <Link to={`/contact?service=${s.id}`} className="btn-primary mt-8"> {/* 3) This part adds /contact?service=${s.id} so the link selects the attribute from the service id */}
                 {t('Discuss your project', 'Hablemos de su proyecto')} <ArrowRight size={16} />
               </Link>
             </div>
