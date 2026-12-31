@@ -27,7 +27,7 @@ export function ContactForm() {
     )
 
     document.addEventListener('click', pickService)
-    return () => document.removeEventListener('click', pickService)} // 1) Attribute selection
+    return () => document.removeEventListener('click', pickService) // 1) Attribute selection
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
