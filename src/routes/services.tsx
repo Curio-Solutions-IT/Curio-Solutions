@@ -1,4 +1,4 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute } from '@tanstack/react-router' // Here Link gets exported from tanstack/react-router, so later, all Links must use tanstack
 import { ArrowRight, Check } from 'lucide-react'
 import services from '@/data/services'
 import { PageHeader } from '@/components/PageHeader'
