@@ -46,6 +46,44 @@ function ContactPage() {
             </div>
           ))}
         </div>
+        <div class="whatsapp-contact-box" style="text-align: center; padding: 20px; border: 1px solid #ddd; border-radius: 8px; max-width: 320px; font-family: sans-serif;">
+          <h3>Prefer WhatsApp?</h3>
+          <p>Click the button on mobile or scan the QR code from your phone.</p>
+        
+          <!-- 1. Direct WhatsApp Link Button -->
+          <a id="wa-link" href="#" target="_blank" rel="noopener noreferrer" 
+             style="display: inline-block; background-color: #25D366; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; font-weight: bold; margin-bottom: 20px;">
+            Message me on WhatsApp
+          </a>
+        
+          <!-- 2. Container where the QR Code will appear -->
+          <div id="wa-qrcode" style="display: flex; justify-content: center;"></div>
+        </div>
+        
+        <!-- Lightweight QR Code Library (QRCode.js) -->
+        <script src="https://cloudflare.com"></script>
+        
+        <script>
+          {/* CUSTOMIZE THESE TWO LINES */}
+          const phoneNumber = "5493329380813"; {/* Your number with country code (no +, spaces, or dashes) */}
+          const message = {t("Hi! I was in the Curio Solutions website and this is what I need: ", "Hola! Entré a la página web de Curio Solutions y me gustaría hablar sobre lo que necesito: ";
+        
+          {/*  Automatically builds the properly encoded wa.me URL */ }
+          const whatsappUrl = `https://wa.me{phoneNumber}?text=${encodeURIComponent(message)}`;
+        
+          {/* Assigns the URL to the button */ }
+          document.getElementById("wa-link").href = whatsappUrl;
+        
+          {/* Generates the QR code inside the div */}
+          new QRCode(document.getElementById("wa-qrcode"), {
+            text: whatsappUrl,
+            width: 160,
+            height: 160,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+          });
+        </script>
         <ContactForm />
       </section>
     </>
