@@ -9,6 +9,13 @@ export const Route = createFileRoute('/contact')({
   component: ContactPage,
 })
 
+export const Route = createFileRoute('/contact')({
+  validateSearch: (search: Record<string, unknown>): { service?: string } => ({
+    service: typeof search.service === 'string' ? search.service : undefined,
+  }),
+  component: Contact, // keep your existing component name
+})
+
 function ContactPage() {
   const { t, pick } = useLang()
   
