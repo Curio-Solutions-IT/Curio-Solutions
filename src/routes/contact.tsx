@@ -22,7 +22,7 @@ function ContactPage() {
     '¡Hola! Entré a la página web de Curio Solutions y esto es lo que necesito: ',
   )
   
-  const whatsappUrl = 'https://wa.me' + phoneNumber + '?text=' + encodeURIComponent(message)
+  const whatsappUrl = 'https://wa.me/' + phoneNumber + '?text=' + encodeURIComponent(message)
 
   return (
     <>
