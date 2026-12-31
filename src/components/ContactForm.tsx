@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react' // 1) How to add attribute to selection - useEffect
 import { CheckCircle2, Send } from 'lucide-react'
 import { useLang } from '@/i18n' // This imports our language change function
 
@@ -13,6 +13,21 @@ const fieldClass =
 export function ContactForm() {
   const [state, setState] = useState<State>('idle')
   const { t } = useLang() // This imports the translating function from the language context component
+
+  const [service, setService] = useState('Workflow automation') // 1) Attribute selection
+
+  useEffect(() => {
+    function pickService(event: MouseEvent) {
+      const link = (event.target as Element).closest<HTMLElement>('[data-service]')
+      if (!link) return
+      setService(link.dataset.service!)
+      // If the "Thank you" message is showing, bring the form back
+      setState((current) => (current === 'success' ? 'idle' : current))
+    }
+
+    document.addEventListener('click', pickService)
+    return () => document.removeEventListener('click', pickService)
+  }, []) // 1) Attribute selection
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -81,7 +96,7 @@ export function ContactForm() {
         </label>
         <label className="text-sm font-semibold">
           {t('I’m interested in:', 'Estoy en busca de:')}
-          <select name="service" className={fieldClass} defaultValue="Workflow Automation">
+          <select name="service" className={fieldClass} value={service} onChange={(e) => setService(e.target.value)}> {/* 1) Attribute selection - setService action */}
             <option value="Workflow automation">{t('Workflow automation', 'Automatización de flujo laboral')}</option>
             <option value="Custom website design">{t('Custom website design', 'Diseño de sitio web personalizado')}</option>
             <option value="Personalized application">{t('Application development', 'Desarrollo de aplicaciones')}</option>
