@@ -156,7 +156,7 @@ function Home() {
       </section>
 
       {/* Why Curio + process */}
-      <section class="bg-brand py-20 px-6" className="mx-auto max-w-7xl px-5 py-24"> {/* Adding a gradient */}
+      <section class="bg-brand" className="mx-auto max-w-7xl px-5 py-24"> {/* Adding a gradient */}
         <div className="grid gap-14 lg:grid-cols-2">
           <div>
             <p className="text-brand text-sm font-bold uppercase tracking-[0.2em]">{t('Why Curio', 'Por qué Curio')}</p>
