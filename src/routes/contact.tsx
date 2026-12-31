@@ -5,16 +5,13 @@ import { ContactForm } from '@/components/ContactForm'
 import { useLang } from '@/i18n'
 
 export const Route = createFileRoute('/contact')({
+  validateSearch: (search: Record<string, unknown>): { service?: string } => ({
+  service: typeof search.service === 'string' ? search.service : undefined,
+  }),
   head: () => ({ meta: [{ title: 'Contact — Curio Solutions' }] }),
   component: ContactPage,
-})
+})  // keep your existing component name - 2) Your contact route file (probably src/routes/contact.tsx): add validateSearch to tell the router that the page accepts service. Keep everything else that's already there.
 
-export const Route = createFileRoute('/contact')({
-  validateSearch: (search: Record<string, unknown>): { service?: string } => ({
-    service: typeof search.service === 'string' ? search.service : undefined,
-  }),
-  component: Contact, // keep your existing component name - 2) Your contact route file (probably src/routes/contact.tsx): add validateSearch to tell the router that the page accepts service. Keep everything else that's already there.
-})
 
 function ContactPage() {
   const { t, pick } = useLang()
