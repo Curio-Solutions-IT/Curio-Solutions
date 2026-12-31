@@ -26,9 +26,6 @@ export function ContactForm() {
     serviceById[searchParams.get('service') ?? ''] ?? 'Workflow automation'
     )
 
-    document.addEventListener('click', pickService)
-    return () => document.removeEventListener('click', pickService) // 1) Attribute selection
-
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (state === 'pending') return
