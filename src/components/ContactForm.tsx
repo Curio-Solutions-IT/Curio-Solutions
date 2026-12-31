@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react' // 1) How to add attribute to selection - useEffect
-import { useSearchParams } from 'react-router-dom' // 2) This is an import to allow Search Parameters in order to attach attributes
+import { useSearch } from '@tanstack/react-router' // 2) This is an import to allow Search Parameters in order to attach attributes
 import { CheckCircle2, Send } from 'lucide-react'
 import { useLang } from '@/i18n' // This imports our language change function
 
@@ -21,10 +21,10 @@ export function ContactForm() {
   const [state, setState] = useState<State>('idle')
   const { t } = useLang() // This imports the translating function from the language context component
 
-  const [searchParams] = useSearchParams() // 2) this makes it so id searches parameters
+  const { service: serviceId } = useSearch({ strict: false })
   const [service, setService] = useState(
-    serviceById[searchParams.get('service') ?? ''] ?? 'Workflow automation'
-    )
+    serviceById[serviceId ?? ''] ?? 'Workflow automation'
+  )
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
