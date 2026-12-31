@@ -16,7 +16,7 @@ export const Route = createFileRoute('/contact')({
 function ContactPage() {
   const { t } = useLang()
 
-  const phoneNumber = '549339380813'
+  const phoneNumber = '5493329380813'
   const message = t(
     'Hi! I was on the Curio Solutions website and this is what I need: ',
     '¡Hola! Entré a la página web de Curio Solutions y me gustaría hablar sobre lo que necesito: ',
