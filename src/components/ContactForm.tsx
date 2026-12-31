@@ -1,4 +1,5 @@
-import { useEffect, useState, type FormEvent } from 'react' // 1) How to add attribute to selection - useEffect
+import { useState, type FormEvent } from 'react' // 1) How to add attribute to selection - useEffect
+import { useSearchParams } from 'react-router-dom' // 2) This is an import to allow Search Parameters in order to attach attributes
 import { CheckCircle2, Send } from 'lucide-react'
 import { useLang } from '@/i18n' // This imports our language change function
 
@@ -10,20 +11,20 @@ const FORM_ENDPOINT = 'https://formspree.io/f/xqpevrww'
 const fieldClass =
   'mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-ink outline-none transition focus:border-blue-brand focus:ring-4 focus:ring-blue-500/15'
 
+const serviceById: Record<string, string> = {
+  'automation': 'Workflow automation',
+  'web-design': 'Custom website design',
+  'applications': 'Personalized application',
+} // 2) This translates ids into actual service names
+
 export function ContactForm() {
   const [state, setState] = useState<State>('idle')
   const { t } = useLang() // This imports the translating function from the language context component
 
-  const [service, setService] = useState('Workflow automation') // 1) Attribute selection
-
-  useEffect(() => {
-    function pickService(event: MouseEvent) {
-      const link = (event.target as Element).closest<HTMLElement>('[data-service]')
-      if (!link) return
-      setService(link.dataset.service!)
-      // If the "Thank you" message is showing, bring the form back
-      setState((current) => (current === 'success' ? 'idle' : current))
-    }
+  const [searchParams] = useSearchParams() // 2) this makes it so id searches parameters
+  const [service, setService] = useState(
+    serviceById[searchParams.get('service') ?? ''] ?? 'Workflow automation'
+  ) // 1) Attribute selection
 
     document.addEventListener('click', pickService)
     return () => document.removeEventListener('click', pickService)
